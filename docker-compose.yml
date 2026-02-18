@@ -7,6 +7,9 @@ services:
     volumes:
       - ./build/mysql/data:/var/lib/mysql
       - ./build/mysql/init:/docker-entrypoint-initdb.d:ro
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_spanish_ci"
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${DB_NAME}
